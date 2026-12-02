@@ -4,12 +4,14 @@ CFLAGS = -std=c17 -Wall -Wextra -Wpedantic -g -Iinclude
 TARGET = syswatch
 
 SRC = src/main.c \
+      src/menu.c \
       src/system.c \
       src/game.c \
       src/missions.c \
       src/signals.c
 
 OBJ = build/main.o \
+      build/menu.o \
       build/system.o \
       build/game.o \
       build/missions.o \
@@ -20,6 +22,9 @@ $(TARGET): $(OBJ)
 
 build/main.o: src/main.c
 	$(CC) $(CFLAGS) -c src/main.c -o build/main.o
+
+build/menu.o: src/menu.c include/menu.h
+	$(CC) $(CFLAGS) -c src/menu.c -o build/menu.o
 
 build/system.o: src/system.c include/system.h
 	$(CC) $(CFLAGS) -c src/system.c -o build/system.o
